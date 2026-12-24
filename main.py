@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""It Held, Every Morning Since March - one-sentence unsent text (<=240 chars)."""
+"""The Only Number I Know By Heart - one-sentence unsent text (<=240 chars)."""
 import os
 from pathlib import Path
 
 ENTRY = (
-    "dad, i fixed the back step the way you taught me and i still turn "
-    "around to tell you it held, every single morning since march."
+    "hey sam, can i still put you down as my emergency contact, the "
+    "dentist needs a name by 2 today and yours is the only number i "
+    "know by heart."
 )
 
 
@@ -23,8 +24,10 @@ def candidate_paths():
 def main():
     line = ENTRY.strip()
     assert "\n" not in line
-    assert 1 <= len(line) <= 240
+    assert 110 <= len(line) <= 240
     assert line.count(".") == 1 and line.endswith(".")
+    assert line == line.lower()
+    assert "wish" not in line and "should have" not in line
     line.encode("utf-8")
     for path in candidate_paths():
         try:
